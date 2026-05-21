@@ -1,0 +1,240 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h1>Edit the listing</h1>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+                    <div class="valid-feedback">Title looks good!</div>
+                    <div class="invalid-feedback">Please enter a title</div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+                    <div class="invalid-feedback">Please enter a short description</div>
+                </div>
+                <div class="preview-img">
+                    <label class="form-label">Preview Image</label>
+                    <img src="<%= previewUrl %>" alt="Preview Image">
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image</label>
+                    <input name="listing[image]" type="file" class="form-control">
+                    <div class="form-text">Leave this field empty to use preview image</div>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+                        <div class="form-text">&#8377; per night</div>
+                        <div class="invalid-feedback">Please enter a valid price</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a valid country</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" id="location" required>
+                    <div class="invalid-feedback">Please enter a valid location</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Categories</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Trending"
+                        id="trending"
+
+                        <%= (listing.categories || []).includes("Trending")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="trending">
+                            Trending
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Deluxe rooms"
+                        id="rooms"
+
+                        <%= (listing.categories || []).includes("Deluxe rooms")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="rooms">
+                            Deluxe rooms
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Iconic cities"
+                        id="cities"
+
+                        <%= (listing.categories || []).includes("Iconic cities")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="cities">
+                            Iconic cities
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Mountains"
+                        id="mountains"
+
+                        <%= (listing.categories || []).includes("Mountains")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="mountains">
+                            Mountains
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Castles"
+                        id="castles"
+
+                        <%= (listing.categories || []).includes("Castles")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="castles">
+                            Castles
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Amazing pools"
+                        id="pools"
+
+                        <%= (listing.categories || []).includes("Amazing pools")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="pools">
+                            Amazing pools
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Camping"
+                        id="camping"
+
+                        <%= (listing.categories || []).includes("Camping")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="camping">
+                            Camping
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Farms"
+                        id="farms"
+
+                        <%= (listing.categories || []).includes("Farms")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="farms">
+                            Farms
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Arctic"
+                        id="arctic"
+
+                        <%= (listing.categories || []).includes("Arctic")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="arctic">
+                            Arctic
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Beach"
+                        id="beach"
+
+                        <%= (listing.categories || []).includes("Beach")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="beach">
+                            Beach
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Adventure"
+                        id="adventure"
+
+                        <%= (listing.categories || []).includes("Adventure")
+                        ? "checked"
+                        : "" %>
+                        >
+
+                        <label class="form-check-label" for="adventure">
+                            Adventure
+                        </label>
+                    </div>
+                </div>
+                                
+                <button class="btn btn-dark edit-btn mb-2">Edit</button>
+            </form>
+        </div>
+    </div>

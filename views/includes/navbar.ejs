@@ -1,0 +1,64 @@
+<style>
+  .search-input{
+    border-radius: 25px;
+  }
+
+  .search-btn{
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    border-radius: 25px;
+    background-color: #E31C5F;
+    color: white;
+    opacity: 0.95;
+    padding: 0 1rem 0 0.75rem;
+  }
+
+  .search-btn:hover{
+    background-color: #E31C5F;
+    color: white;
+    opacity: 1;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="navbar-brand d-flex" href="/listings">
+          <i class="fa-regular fa-compass"></i>
+          <span class="red"><b>Nestify</b></span>
+        </a>
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/listings" method="GET">
+          <input
+            class="form-control me-2 search-input"
+            type="search"
+            name="destination"
+            placeholder="Search destination"
+          />
+
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+          </button>
+        </form>
+        </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Nestify your home</a>
+        <% if(curUser){ %>
+          <a class="nav-link" href="/users/logout"><b>Logout</b></a>
+        <% } %>
+        <% if(!curUser){ %>
+          <a class="nav-link" href="/users/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/users/login"><b>Login</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

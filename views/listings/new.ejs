@@ -1,0 +1,182 @@
+<% layout("/layouts/boilerplate") %>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h1>Create new listing</h1>
+            <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required>
+                    <div class="valid-feedback">Title looks good!</div>
+                    <div class="invalid-feedback">Please enter a title</div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" required></textarea>
+                    <div class="invalid-feedback">Please enter a short description</div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image</label>
+                    <input name="listing[image]" type="file" class="form-control" required>
+                    <div class="form-text">Upload image</div>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input name="listing[price]" placeholder="1200" type="number" class="form-control" required>
+                        <div class="form-text">&#8377; per night</div>
+                        <div class="invalid-feedback">Please enter a valid price</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" placeholder="India" type="text" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a valid country</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="listing[location]" placeholder="Jaipur, Rajasthan" type="text" class="form-control" id="location" required>
+                    <div class="invalid-feedback">Please enter a valid location</div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Categories</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Trending"
+                        id="trending"
+                        >
+
+                        <label class="form-check-label" for="trending">
+                            Trending
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Deluxe rooms"
+                        id="rooms">
+
+                        <label class="form-check-label" for="rooms">
+                            Deluxe rooms
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Iconic cities"
+                        id="cities">
+
+                        <label class="form-check-label" for="cities">
+                            Iconic cities
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Mountains"
+                        id="mountains">
+
+                        <label class="form-check-label" for="mountains">
+                            Mountains
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Castles"
+                        id="castles">
+
+                        <label class="form-check-label" for="castles">
+                            Castles
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Amazing pools"
+                        id="pools">
+
+                        <label class="form-check-label" for="pools">
+                            Amazing pools
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Camping"
+                        id="camping">
+
+                        <label class="form-check-label" for="camping">
+                            Camping
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Farms"
+                        id="farms">
+
+                        <label class="form-check-label" for="farms">
+                            Farms
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Arctic"
+                        id="arctic">
+
+                        <label class="form-check-label" for="arctic">
+                            Arctic
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Beach"
+                        id="beach">
+
+                        <label class="form-check-label" for="beach">
+                            Beach
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                        type="checkbox"
+                        name="listing[categories][]"
+                        value="Adventure"
+                        id="adventure">
+
+                        <label class="form-check-label" for="adventure">
+                            Adventure
+                        </label>
+                    </div>
+                
+                </div>
+
+                <button class="btn btn-dark add-btn mb-2">Add</button>
+            </form>
+        </div>
+    </div>
